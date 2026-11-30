@@ -56,7 +56,7 @@ body:has(#meal-bulgur:checked) .meal-bulgur .pick-before{display:none}
 body:has(#meal-bulgur:checked) .meal-bulgur .pick-after{display:inline}
 body:has(#meal-bulgur:checked) .modal-bulgur{display:block}
 
-/* Mamim fino M symbol: traced from the selected orange / green / blue logo. */
+/* Mamimo M symbol: traced from the selected orange / green / blue logo. */
 .brand-mark{display:block;width:58px;height:48px;object-fit:contain;flex:none}
 .footer-mark{width:31px;height:27px;object-fit:contain;vertical-align:middle;margin-left:8px}
 /* Authentic food photographs. Decorative colored circles from the emoji mockup are hidden. */
@@ -89,7 +89,7 @@ body:has(#meal-bulgur:checked) .modal-bulgur{display:block}
 @media(max-width:420px){.meal-fallback{font-size:64px}}
 
 
-/* Additional Mamim fino favorite dishes: same CSS-only order flow as existing menu. */
+/* Additional Mamimo favorite dishes: same CSS-only order flow as existing menu. */
 body:has(#meal-kabsa:checked) .meal-kabsa{border-color:var(--orange);box-shadow:0 9px 30px #e7a52035}
 body:has(#meal-kabsa:checked) .chosen-kabsa{display:flex}
 body:has(#meal-kabsa:checked) .meal-kabsa .pick-button{background:var(--orange);color:#fff}

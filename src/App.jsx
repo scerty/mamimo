@@ -587,14 +587,14 @@ function App() {
   async function shareGiftCard(card) {
     const shareUrl = `${window.location.origin}/?gift_card=${encodeURIComponent(card.code)}#speisekarte`;
     const shareText = [
-      '🎁 Eine Geschenkkarte von Mamim fino für dich!',
+      '🎁 Eine Geschenkkarte von Mamimo für dich!',
       `Code: ${card.code}`,
       `${card.meals_total} Mahlzeit(en) für bis zu ${card.people_limit} Person(en).`,
       card.expires_at ? `Gültig bis: ${formatDate(card.expires_at)}` : 'Ohne Ablaufdatum.',
       'Bei der Bestellung den Code eingeben:',
     ].join('\n');
     const shareData = {
-      title: 'Mamim fino Geschenkkarte',
+      title: 'Mamimo Geschenkkarte',
       text: shareText,
       url: shareUrl,
     };
@@ -677,7 +677,7 @@ function App() {
     <div className="site" id="top">
       <header className="site-header">
         <div className="header-inner container">
-          <a className="logo" href={isChefRoute ? '/' : '#top'} aria-label="Mamim fino – Startseite">
+          <a className="logo" href={isChefRoute ? '/' : '#top'} aria-label="Mamimo – Startseite">
             <span className="logo-type"><span className="logo-mamim">mamim</span><span className="logo-fino">fino</span></span>
             <img className="brand-mark" src={brandMark} alt="" aria-hidden="true" width="57" height="48" />
           </a>
@@ -1052,7 +1052,7 @@ function App() {
                   <aside className="chef-sidebar">
                     <div className="chef-sidebar-brand">
                       <span className="chef-sidebar-icon">👨‍🍳</span>
-                      <div><strong>Mamim fino</strong><small>Chef-Konsole</small></div>
+                      <div><strong>Mamimo</strong><small>Chef-Konsole</small></div>
                     </div>
                     <nav className="chef-sidebar-nav" aria-label="Chef-Navigation">
                       <a className="is-active" href="#chef-overview">Übersicht</a>
@@ -1292,7 +1292,7 @@ function App() {
       <footer className="footer container">
         <div className="footer-brand">mamim<span>fino</span><img className="footer-mark" src={brandMark} alt="" aria-hidden="true" /></div>
         <span>Mit ganz viel Liebe und einem kleinen Augenzwinkern gemacht. ♥</span>
-        <span>© Mamim fino · Spaß-Demo</span>
+        <span>© Mamimo · Spaß-Demo</span>
       </footer>
       <details className="photo-credits container" id="bildnachweise">
         <summary>Bildnachweise und Fotoquellen <span aria-hidden="true">↗</span></summary>

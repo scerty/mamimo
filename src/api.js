@@ -1,14 +1,8 @@
-const DEFAULT_API_BASE_URL = import.meta.env.PROD
-  ? 'https://mam-api.scerty.com/api'
-  : 'http://localhost:8000/api';
+const DEFAULT_API_BASE_URL = 'https://mam-api.scerty.com/api';
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-const isLocalProductionApiUrl =
-  import.meta.env.PROD &&
-  /https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(configuredApiBaseUrl || '');
-const API_BASE_URL =
-  isLocalProductionApiUrl || !configuredApiBaseUrl
-    ? DEFAULT_API_BASE_URL
-    : configuredApiBaseUrl;
+const API_BASE_URL = import.meta.env.PROD
+  ? DEFAULT_API_BASE_URL
+  : configuredApiBaseUrl || DEFAULT_API_BASE_URL;
 
 export const GOOGLE_CLIENT_ID =
   import.meta.env.VITE_GOOGLE_CLIENT_ID || 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';

@@ -678,7 +678,7 @@ function App() {
       <header className="site-header">
         <div className="header-inner container">
           <a className="logo" href={isChefRoute ? '/' : '#top'} aria-label="Mamimo – Startseite">
-            <span className="logo-type"><span className="logo-mamim">mamim</span><span className="logo-fino">fino</span></span>
+            <span className="logo-type"><span className="logo-word-main">mami</span><span className="logo-word-accent">mo</span></span>
             <img className="brand-mark" src={brandMark} alt="" aria-hidden="true" width="57" height="48" />
           </a>
           <nav className="nav" aria-label="Hauptnavigation">
@@ -1184,7 +1184,7 @@ function App() {
                           {giftCards.slice(0, 6).map((card) => (
                             <article className={`gift-card-preview ${card.active ? '' : 'is-disabled'}`} key={card.id}>
                               <div className="gift-card-topline">
-                                <div className="gift-card-logo">mamim<span>fino</span></div>
+                                <div className="gift-card-logo">mami<span>mo</span></div>
                                 <span>{card.active ? (card.is_redeemable ? 'AKTIV' : 'NICHT VERFÜGBAR') : 'DEAKTIVIERT'}</span>
                               </div>
                               <div className="gift-card-message">Für einen Lieblingsmenschen<br /><strong>mit Liebe gekocht.</strong></div>
@@ -1290,7 +1290,7 @@ function App() {
       </nav>
 
       <footer className="footer container">
-        <div className="footer-brand">mamim<span>fino</span><img className="footer-mark" src={brandMark} alt="" aria-hidden="true" /></div>
+        <div className="footer-brand">mami<span>mo</span><img className="footer-mark" src={brandMark} alt="" aria-hidden="true" /></div>
         <span>Mit ganz viel Liebe und einem kleinen Augenzwinkern gemacht. ♥</span>
         <span>© Mamimo · Spaß-Demo</span>
       </footer>

@@ -746,7 +746,7 @@ function App() {
         <section className="hero">
           <div className="hero-grid container">
             <div className="hero-content">
-              <div className="hero-kicker"><span className="kicker-dot" /> WILLKOMMEN BEI MAMIM FINO</div>
+              <div className="hero-kicker"><span className="kicker-dot" /> WILLKOMMEN BEI MAMIMO</div>
               <h1>Heute gibt&apos;s nur,<br /><span>was DU magst!</span></h1>
               <p className="hero-lead">
                 Dein Lieblingsessen, nur für dich gekocht. Such dir etwas Leckeres aus – unser Chef steht schon in der Küche und wartet auf deine Bestellung!
@@ -951,7 +951,7 @@ function App() {
           <section className="dashboard-section container" id="konto">
             <div className="dashboard-heading">
               <div>
-                <div className="section-eyebrow">DEIN MAMIM FINO BEREICH <span>✳</span></div>
+                <div className="section-eyebrow">DEIN MAMIMO BEREICH <span>✳</span></div>
                 <h2>Hallo, {firstName}!</h2>
               </div>
               <button type="button" className="dashboard-refresh" onClick={loadDashboard}>Aktualisieren ↻</button>
@@ -1321,7 +1321,7 @@ function App() {
           <div className="auth-card">
             <button className="modal-close" type="button" onClick={() => setLoginOpen(false)} aria-label="Schließen">×</button>
             <div className="modal-star">😊</div>
-            <div className="modal-mini">WILLKOMMEN BEI MAMIM FINO</div>
+            <div className="modal-mini">WILLKOMMEN BEI MAMIMO</div>
             <h2 id="login-title">Komm, wir essen!</h2>
             <p>Melde dich an, damit wir deine Bestellung und deine Benachrichtigungen speichern können.</p>
             {isGoogleConfigured() && <div className="google-login" ref={googleButton} />}

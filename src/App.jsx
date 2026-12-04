@@ -19,6 +19,8 @@ const initialGiftCard = {
   expires_at: '',
 };
 
+const TERMS_STORAGE_KEY = 'mamimo_demo_terms_v1';
+
 const MEAL_PRESENTATION = {
   'Gegrillte Kibbeh': {
     tag: '🔥 VOM GRILL',
@@ -169,6 +171,13 @@ function App() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(
+    () => localStorage.getItem(TERMS_STORAGE_KEY) === 'accepted',
+  );
+  const [termsOpen, setTermsOpen] = useState(
+    () => localStorage.getItem(TERMS_STORAGE_KEY) !== 'accepted',
+  );
+  const [termsChecked, setTermsChecked] = useState(false);
   const [orderForm, setOrderForm] = useState(() => ({
     ...initialOrder,
     gift_card_code: getSharedGiftCardCode(),
@@ -370,6 +379,19 @@ function App() {
     } finally {
       setVoucherChecking(false);
     }
+  }
+
+  function acceptTerms() {
+    if (!termsChecked) return;
+    localStorage.setItem(TERMS_STORAGE_KEY, 'accepted');
+    setTermsAccepted(true);
+    setTermsOpen(false);
+    setMessage('Danke! Du kannst Mamimo jetzt als Testversion verwenden.');
+  }
+
+  function openTerms() {
+    setTermsChecked(true);
+    setTermsOpen(true);
   }
 
   function openPreview() {
@@ -1293,6 +1315,7 @@ function App() {
         <div className="footer-brand">mami<span>mo</span><img className="footer-mark" src={brandMark} alt="" aria-hidden="true" /></div>
         <span>Mit ganz viel Liebe und einem kleinen Augenzwinkern gemacht. ♥</span>
         <span>© Mamimo · Spaß-Demo</span>
+        <button className="terms-link" type="button" onClick={openTerms}>Nutzungsbedingungen &amp; Testhinweis</button>
       </footer>
       <details className="photo-credits container" id="bildnachweise">
         <summary>Bildnachweise und Fotoquellen <span aria-hidden="true">↗</span></summary>
@@ -1336,6 +1359,50 @@ function App() {
               </div>
             )}
             {error && <div className="notice notice-error">{error}</div>}
+          </div>
+        </div>
+      )}
+
+      {termsOpen && (
+        <div className="app-overlay terms-overlay" role="dialog" aria-modal="true" aria-labelledby="terms-title" aria-describedby="terms-description">
+          {termsAccepted ? (
+            <button className="app-overlay-backdrop" type="button" aria-label="Fenster schließen" onClick={() => setTermsOpen(false)} />
+          ) : (
+            <div className="app-overlay-backdrop" aria-hidden="true" />
+          )}
+          <div className="auth-card terms-card">
+            {termsAccepted && (
+              <button className="modal-close" type="button" onClick={() => setTermsOpen(false)} aria-label="Schließen">×</button>
+            )}
+            <div className="modal-star">🧪</div>
+            <div className="modal-mini">WICHTIGER HINWEIS</div>
+            <h2 id="terms-title">Nutzungsbedingungen &amp; Testversion</h2>
+            <p id="terms-description" className="terms-lead">
+              Mamimo ist eine öffentliche Demo und kein echter Restaurant- oder Bestellservice.
+            </p>
+            <ul className="terms-list">
+              <li>Gerichte, Geschenkkarten, Bestellungen, Chef-Bestätigungen und Benachrichtigungen dienen nur zur Demonstration.</li>
+              <li>Es gibt keine echte Lieferung, Reservierung, Zahlung oder Zubereitung. Geschenkkarten haben keinen Geldwert.</li>
+              <li>Verwende bitte nur Testdaten und gib keine Passwörter, Zahlungsdaten oder anderen vertraulichen Daten ein.</li>
+              <li>Die Demo kann jederzeit geändert, zurückgesetzt oder beendet werden. Es entstehen keine Ansprüche auf eine Leistung.</li>
+            </ul>
+            {!termsAccepted && (
+              <label className="terms-consent">
+                <input type="checkbox" checked={termsChecked} onChange={(event) => setTermsChecked(event.target.checked)} />
+                <span>Ich habe den Hinweis gelesen und nutze Mamimo ausschließlich zu Testzwecken.</span>
+              </label>
+            )}
+            <div className="terms-actions">
+              {!termsAccepted ? (
+                <button className="header-button modal-btn" type="button" disabled={!termsChecked} onClick={acceptTerms}>
+                  Verstanden &amp; fortfahren
+                </button>
+              ) : (
+                <button className="header-button modal-btn" type="button" onClick={() => setTermsOpen(false)}>
+                  Schließen
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
